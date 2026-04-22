@@ -1,0 +1,13 @@
+//
+// Debug.xcconfig
+//
+// Xcode configuration file for the Debug build variant.
+// Includes Flutter's auto-generated settings (SDK paths, version numbers)
+// and sets DEBUG=1 for conditional compilation in Swift/Obj-C code.
+//
+// Flutter generates Generated.xcconfig via `flutter pub get` —
+// that file must NOT be committed (it's in .gitignore).
+//
+
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"

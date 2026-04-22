@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  iOS Info.plist for DropToKnowledge.
+
+  Key additions vs a default Flutter plist:
+    1. NSPhotoLibraryUsageDescription  — required to read photos/videos shared from Photos.
+    2. NSDocumentTypes + CFBundleDocumentTypes — makes the app appear in the iOS share sheet
+       for the listed UTIs.
+    3. CFBundleURLTypes — optional deep-link scheme (dtk://).
+
+  All other keys (CFBundleName, CFBundleVersion, etc.) are managed by
+  Xcode / the Flutter build system and must stay in their default form.
+-->
+<plist version="1.0">
+<dict>
+
+    <!-- ── App identity ────────────────────────────────────────────────── -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>DropToKnowledge</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>drop_to_knowledge</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
+
+    <!-- ── Privacy — required permission strings ────────────────────────── -->
+
+    <!--
+        Photos library access: needed when the user shares an image or video
+        from the iOS Photos app.
+    -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>DropToKnowledge needs access to save shared photos and videos to your knowledge base.</string>
+
+    <!--
+        File access: shown when the app accesses files from Files / iCloud.
+    -->
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>DropToKnowledge uses this folder as your vault to store knowledge files.</string>
+
+    <!-- ── Share sheet — document types (UTIs) ──────────────────────────── -->
+    <!--
+        Declaring CFBundleDocumentTypes makes the app appear in the iOS
+        share sheet ("Open with…") for the listed UTI categories.
+    -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <!-- Plain text and rich text -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Text</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.plain-text</string>
+                <string>public.utf8-plain-text</string>
+                <string>public.rtf</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+        <!-- Images -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Image</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.image</string>
+                <string>public.jpeg</string>
+                <string>public.png</string>
+                <string>public.heic</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+        <!-- PDF -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>PDF Document</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.adobe.pdf</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+        <!-- Audio -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Audio</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.audio</string>
+                <string>public.mp3</string>
+                <string>public.aac-audio</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+        <!-- Video -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Video</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.movie</string>
+                <string>public.mpeg-4</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+        <!-- Generic data fallback -->
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>File</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.data</string>
+                <string>public.content</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+        </dict>
+    </array>
+
+    <!-- ── URL schemes (deep linking) ───────────────────────────────────── -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>dtk</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- ── Flutter / iOS runtime settings ───────────────────────────────── -->
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+
+    <!-- Disable ATS for localhost during development (remove for production) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+
+</dict>
+</plist>

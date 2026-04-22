@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider path configuration.
+  Referenced from AndroidManifest.xml via @xml/file_provider_paths.
+
+  Exposes two directories:
+    • cache-path  — Flutter's temporary / cache directory (shared media previews)
+    • files-path  — Flutter's internal files directory (downloaded/copied assets)
+
+  The authority used in Dart code must match the one declared in the
+  <provider> block inside AndroidManifest.xml:
+      "${applicationId}.fileprovider"
+-->
+<paths>
+    <!-- Maps to Context.getCacheDir() -->
+    <cache-path
+        name="dtk_cache"
+        path="." />
+
+    <!-- Maps to Context.getFilesDir() -->
+    <files-path
+        name="dtk_files"
+        path="." />
+
+    <!-- Maps to Context.getExternalCacheDir() — for temporary media -->
+    <external-cache-path
+        name="dtk_external_cache"
+        path="." />
+</paths>

@@ -1,0 +1,59 @@
+# ── Dart / Flutter ────────────────────────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock
+
+# Generated source (checked in only if you want to skip build_runner in CI)
+**/*.freezed.dart
+**/*.g.dart
+**/*.gr.dart
+
+# ── Android ───────────────────────────────────────────────────────────────────
+android/.gradle/
+android/local.properties
+android/captures/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties       # signing credentials — NEVER commit this
+*.keystore
+*.jks
+
+# ── iOS ───────────────────────────────────────────────────────────────────────
+ios/.symlinks/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/Generated.xcconfig
+ios/Pods/
+ios/Runner.xcworkspace/xcshareddata/
+*.ipa
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+macos/Flutter/GeneratedPluginRegistrant.swift
+macos/Flutter/ephemeral/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+.git/
+.github/
+
+# ── Coverage ──────────────────────────────────────────────────────────────────
+coverage/
+lcov.info
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+secrets.dart
+dmtools.env

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Profile-build AndroidManifest overlay.
+
+  Merged only when building the profile variant (`flutter run --profile`).
+  The profile build behaves like release (AOT-compiled, minification disabled)
+  but with Flutter's performance overlay and DevTools tracing available.
+
+  No additional permissions are required beyond the main manifest.
+  This file exists solely to satisfy the Gradle merge requirement and to
+  serve as a placeholder for future profiling tooling (e.g. systrace).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- No overrides needed for profiling. -->
+</manifest>

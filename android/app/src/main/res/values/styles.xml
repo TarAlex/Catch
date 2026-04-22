@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Minimal style definitions required by FlutterActivity.
+
+  The LaunchTheme is shown during the cold-start splash window.
+  It uses the same background as AppColors.backgroundPrimary (#0F0F1A)
+  so there is no white flash before Flutter renders its first frame.
+
+  NormalTheme is applied immediately after Flutter engine initialises
+  and before the Dart UI is drawn.
+-->
+<resources>
+
+    <!-- Splash / launch screen — matches Flutter's dark background -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+    </style>
+
+    <!-- Applied after engine init, before first Flutter frame -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+    </style>
+
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-build AndroidManifest overlay.
+
+  This file is merged on top of the main AndroidManifest.xml only when
+  building the debug variant. Use it for:
+    • Enabling cleartext HTTP traffic to local dev servers.
+    • Registering debug-only activities, providers, or receivers.
+    • Disabling production features (e.g. crash reporting).
+
+  Do NOT add permissions or activities here that should exist in production.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- Flutter overlay activity used by DevTools / hot-reload. -->
+        <activity
+            android:name="com.idlefish.flutterboost.containers.FlutterBoostActivity"
+            android:exported="false"
+            android:theme="@style/NormalTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection"/>
+
+    </application>
+
+</manifest>

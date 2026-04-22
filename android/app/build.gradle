@@ -1,0 +1,84 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // Flutter Gradle plugin — always last.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { stream ->
+        localProperties.load(stream)
+    }
+}
+
+android {
+    namespace = "com.droptoknowledge.app"
+
+    // Read SDK versions from local.properties (set by `flutter build`).
+    compileSdk = localProperties.getProperty("flutter.compileSdkVersion")?.toInteger() ?: 35
+
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        applicationId = "com.droptoknowledge.app"
+
+        // ─────────────────────────────────────────────────────────────────
+        // minSdk 24 required by:
+        //   • shared_storage (SAF persistent URI permissions)
+        //   • flutter_local_notifications channel support
+        // ─────────────────────────────────────────────────────────────────
+        minSdk = 24
+        targetSdk = localProperties.getProperty("flutter.targetSdkVersion")?.toInteger() ?: 35
+
+        versionCode = localProperties.getProperty("flutter.versionCode")?.toInteger() ?: 1
+        versionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"
+
+        multiDexEnabled = true
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            debuggable = true
+            minifyEnabled = false
+            shrinkResources = false
+        }
+        release {
+            // Use your own signing config for production releases.
+            signingConfig = signingConfigs.debug
+
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    implementation "androidx.multidex:multidex:2.0.1"
+    // WorkManager — uncomment when adding background job support.
+    // implementation "androidx.work:work-runtime-ktx:2.9.1"
+}

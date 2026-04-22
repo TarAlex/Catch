@@ -1,0 +1,28 @@
+// Root-level build.gradle
+//
+// Responsibilities:
+//  • Declares the Flutter Gradle plugin via the flutter-plugin-loader mechanism
+//    (Flutter 3.x+ approach — no manual classpaths needed).
+//  • Provides a common `clean` task that wipes all subproject build directories.
+//
+// The actual app configuration lives in android/app/build.gradle.
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Redirect all build outputs to a single top-level build/ directory.
+// This keeps the repository root clean and makes CI caching simpler.
+rootProject.buildDir = layout.buildDirectory.dir("../build").get().asFile
+
+subprojects {
+    project.buildDir = layout.buildDirectory.dir("${rootProject.buildDir}/${project.name}").get().asFile
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

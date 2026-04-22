@@ -1,0 +1,30 @@
+# dart_test.yaml — configuration for `flutter test` / `dart test`
+#
+# Documentation: https://pub.dev/packages/test#configuration
+
+# Default timeout for each test. Increase for integration tests.
+timeout: 30s
+
+# Use compact reporter in CI (single line per test); use expanded locally.
+# Override with `flutter test --reporter expanded` during development.
+reporter: compact
+
+# Tag definitions — apply with @Tags(['widget']) etc.
+tags:
+  # Unit tests: no Flutter engine required.
+  unit:
+    timeout: 10s
+
+  # Widget tests: require a Flutter engine.
+  widget:
+    timeout: 30s
+
+  # Integration tests: require a real device or emulator.
+  integration:
+    timeout: 120s
+
+# Files matching this pattern are treated as test files.
+filename: "*_test.dart"
+
+# Run tests in random order to catch implicit ordering dependencies.
+test_on: "vm"

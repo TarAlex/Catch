@@ -1,0 +1,12 @@
+//
+// Release.xcconfig
+//
+// Xcode configuration file for Release and Profile build variants.
+// Includes Flutter's auto-generated settings and the CocoaPods release config.
+//
+// Flutter generates Generated.xcconfig via `flutter pub get` —
+// that file must NOT be committed (it's in .gitignore).
+//
+
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
+#include "Generated.xcconfig"

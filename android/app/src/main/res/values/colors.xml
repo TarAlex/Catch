@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Color resources.
+
+  All colors mirror the design tokens in AppColors (Dart).
+  Using XML resources here allows the LaunchTheme / NormalTheme in styles.xml
+  to reference them, and lets the Android system apply them to the status-bar
+  and navigation-bar before Flutter renders its first frame.
+-->
+<resources>
+    <!-- Primary background — matches AppColors.backgroundPrimary (#0F0F1A) -->
+    <color name="background_primary">#0F0F1A</color>
+
+    <!-- Secondary surface — matches AppColors.backgroundSecondary (#171727) -->
+    <color name="background_secondary">#171727</color>
+
+    <!-- Accent / brand — matches AppColors.accent (#6C63FF) -->
+    <color name="accent">#6C63FF</color>
+
+    <!-- Fully transparent -->
+    <color name="transparent">#00000000</color>
+
+    <!-- Pure white (for notification icons, etc.) -->
+    <color name="white">#FFFFFFFF</color>
+</resources>

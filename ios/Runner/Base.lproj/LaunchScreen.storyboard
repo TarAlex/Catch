@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LaunchScreen.storyboard
+  Shown by iOS from the moment the user taps the icon until Flutter renders
+  its first frame. Uses a solid #0F0F1A fill (AppColors.backgroundPrimary)
+  and a centred app-name label so there is no white flash.
+-->
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB"
+          version="3.0"
+          toolsVersion="21701"
+          targetRuntime="AppleCocoa"
+          propertyAccessControl="none"
+          useAutolayout="YES"
+          launchScreen="YES"
+          useTraitCollections="YES"
+          useSafeAreas="YES"
+          colorMatched="YES"
+          initialViewController="01J-lp-oVM">
+
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+
+    <scenes>
+        <!--Launch Screen-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController
+                    id="01J-lp-oVM"
+                    sceneMemberID="viewController">
+
+                    <view
+                        key="view"
+                        contentMode="scaleToFill"
+                        id="Ze5-6b-2t3">
+
+                        <!-- Dark background fill matching AppColors.backgroundPrimary -->
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask"
+                                         widthSizable="YES"
+                                         heightSizable="YES"/>
+                        <color key="backgroundColor" red="0.059" green="0.059" blue="0.102" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+
+                        <subviews>
+                            <!-- App name label centred on screen -->
+                            <label
+                                opaque="NO"
+                                userInteractionEnabled="NO"
+                                contentMode="left"
+                                horizontalHuggingPriority="251"
+                                verticalHuggingPriority="251"
+                                text="DropToKnowledge"
+                                textAlignment="center"
+                                lineBreakMode="middleTruncation"
+                                baselineAdjustment="alignBaselines"
+                                adjustsFontSizeToFit="NO"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="GJd-Yh-RWb">
+                                <rect key="frame" x="0.0" y="411" width="393" height="30"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                <color key="textColor" red="0.941" green="0.941" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+
+                        <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
+
+                        <constraints>
+                            <constraint firstItem="GJd-Yh-RWb" firstAttribute="centerX"
+                                        secondItem="Ze5-6b-2t3" secondAttribute="centerX"
+                                        id="Q3B-4y-g3c"/>
+                            <constraint firstItem="GJd-Yh-RWb" firstAttribute="centerY"
+                                        secondItem="Ze5-6b-2t3" secondAttribute="centerY"
+                                        id="moa-c2-u7t"/>
+                            <constraint firstItem="GJd-Yh-RWb" firstAttribute="leading"
+                                        secondItem="Ze5-6b-2t3" secondAttribute="leading"
+                                        constant="20" id="X3g-R5-eNB"/>
+                            <constraint firstItem="Ze5-6b-2t3" firstAttribute="trailing"
+                                        secondItem="GJd-Yh-RWb" secondAttribute="trailing"
+                                        constant="20" id="Y7k-U1-pXq"/>
+                        </constraints>
+                    </view>
+                </viewController>
+
+                <placeholder placeholderIdentifier="IBFirstResponder"
+                             id="iYj-Kq-Ea1"
+                             userLabel="First Responder"
+                             sceneMemberID="firstResponder"/>
+            </objects>
+
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+</document>
