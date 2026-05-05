@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:drop_to_knowledge/core/extensions/extensions.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/presentation/widgets/inbox/item_card.dart';
+import 'package:catch_app/core/extensions/extensions.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/presentation/widgets/inbox/item_card.dart';
 
 /// A [ListView] that groups [InboxItem]s under sticky date-bucket headers
 /// using [DateUtils.groupHeader]: "Today", "Yesterday", "This week", etc.

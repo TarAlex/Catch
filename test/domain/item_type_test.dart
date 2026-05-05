@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 void main() {
   // ── fromMime ──────────────────────────────────────────────────────────────

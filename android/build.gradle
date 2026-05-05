@@ -20,6 +20,8 @@ rootProject.buildDir = layout.buildDirectory.dir("../build").get().asFile
 
 subprojects {
     project.buildDir = layout.buildDirectory.dir("${rootProject.buildDir}/${project.name}").get().asFile
+}
+subprojects {
     project.evaluationDependsOn(":app")
 }
 

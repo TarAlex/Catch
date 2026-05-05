@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/controllers/vault_sync_controller.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/application/providers/vault_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
+import 'package:catch_app/application/controllers/vault_sync_controller.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/application/providers/vault_providers.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
 
 /// Settings screen.
 ///
@@ -35,7 +35,7 @@ class SettingsPage extends ConsumerWidget {
             onChooseFolder: () async {
               await ref
                   .read(vaultConfigProvider.notifier)
-                  .requestAccess();
+                  .ensureDefaultVault();
             },
             onVerifyPermission: () async {
               await ref
@@ -259,12 +259,11 @@ class _VaultCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                FilledButton.icon(
-                  onPressed: isLoading ? null : onChooseFolder,
-                  icon: const Icon(Icons.drive_folder_upload_outlined,
-                      size: 16),
-                  label: Text(isReady ? 'Change folder' : 'Choose folder'),
-                ),
+                  FilledButton.icon(
+                    onPressed: isLoading ? null : onChooseFolder,
+                    icon: const Icon(Icons.refresh_rounded, size: 16),
+                    label: Text(isReady ? 'Re-initialize vault' : 'Setup vault'),
+                  ),
                 if (isReady) ...[
                   OutlinedButton.icon(
                     onPressed: isLoading ? null : onVerifyPermission,
@@ -330,7 +329,7 @@ class _VaultSyncTile extends ConsumerWidget {
     final unsyncedAsync = ref.watch(unsyncedCountProvider);
     final isReady = ref.watch(isVaultReadyProvider);
 
-    final unsyncedCount = unsyncedAsync.valueOrNull ?? 0;
+    final unsyncedCount = unsyncedAsync.value ?? 0;
     final isRunning = syncState is VaultSyncRunning;
 
     String subtitle;

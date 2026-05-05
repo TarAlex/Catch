@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/controllers/vault_sync_controller.dart';
-import 'package:drop_to_knowledge/application/providers/vault_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
+import 'package:catch_app/application/controllers/vault_sync_controller.dart';
+import 'package:catch_app/application/providers/vault_providers.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
 
 /// A non-intrusive bottom banner shown when:
 ///   1. The vault is ready (`isVaultReady == true`), AND

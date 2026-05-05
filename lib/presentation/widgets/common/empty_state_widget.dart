@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
 
 /// Centered empty-state illustration + message.
 ///

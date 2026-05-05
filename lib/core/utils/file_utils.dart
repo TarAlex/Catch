@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:mime/mime.dart';
-import 'package:drop_to_knowledge/core/constants/vault_constants.dart';
+import 'package:catch_app/core/constants/vault_constants.dart';
 
 /// Pure utility functions for file and path operations.
 abstract final class FileUtils {

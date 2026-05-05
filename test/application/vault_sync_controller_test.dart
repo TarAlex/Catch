@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/application/controllers/vault_sync_controller.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/entities/vault_config.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
-import 'package:drop_to_knowledge/domain/repositories/vault_repository.dart';
+import 'package:catch_app/application/controllers/vault_sync_controller.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/entities/vault_config.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/domain/repositories/vault_repository.dart';
 import '../helpers/test_helpers.dart';
 
 // ── Fakes ─────────────────────────────────────────────────────────────────────
@@ -29,7 +30,7 @@ class _FakeVaultRepository implements VaultRepository {
   Future<void> saveVaultConfig(VaultConfig config) async {}
 
   @override
-  Future<VaultConfig> requestVaultAccess() async => getVaultConfig();
+  Future<VaultConfig> ensureDefaultVault() async => getVaultConfig();
 
   @override
   Future<bool> checkPermission() async => true;
@@ -194,7 +195,7 @@ void main() {
 
       await container.read(inboxControllerProvider.future);
 
-      final count = container.read(unsyncedCountProvider).valueOrNull;
+      final count = container.read(unsyncedCountProvider).value;
       expect(count, 2);
     });
   });

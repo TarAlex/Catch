@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/presentation/widgets/common/type_badge.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/presentation/widgets/common/type_badge.dart';
 
 /// A swipeable card representing a single [InboxItem] in the inbox list.
 ///

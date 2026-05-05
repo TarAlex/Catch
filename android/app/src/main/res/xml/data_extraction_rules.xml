@@ -11,7 +11,7 @@
     <cloud-backup>
         <exclude
             domain="database"
-            path="drop_to_knowledge.db" />
+            path="catch.db" />
         <exclude
             domain="sharedpref"
             path="FlutterSharedPreferences.xml" />
@@ -21,7 +21,7 @@
         <!-- Allow D2D transfer of the database — same device, valid permission -->
         <include
             domain="database"
-            path="drop_to_knowledge.db" />
+            path="catch.db" />
         <exclude
             domain="sharedpref"
             path="FlutterSharedPreferences.xml" />

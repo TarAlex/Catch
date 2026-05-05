@@ -1,4 +1,4 @@
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
+import 'package:catch_app/core/errors/exceptions.dart';
 
 /// Domain-level error representation returned from repositories.
 ///

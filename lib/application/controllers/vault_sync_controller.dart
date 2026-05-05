@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
-import 'package:drop_to_knowledge/domain/repositories/vault_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/domain/repositories/vault_repository.dart';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 

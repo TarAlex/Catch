@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:drop_to_knowledge/data/datasources/local/database_helper.dart';
-import 'package:drop_to_knowledge/data/datasources/local/inbox_local_datasource.dart';
-import 'package:drop_to_knowledge/data/datasources/storage/vault_storage_datasource.dart';
-import 'package:drop_to_knowledge/data/repositories/inbox_repository_impl.dart';
-import 'package:drop_to_knowledge/data/repositories/vault_repository_impl.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
-import 'package:drop_to_knowledge/domain/repositories/vault_repository.dart';
+import 'package:catch_app/data/datasources/local/database_helper.dart';
+import 'package:catch_app/data/datasources/local/inbox_local_datasource.dart';
+import 'package:catch_app/data/datasources/storage/vault_storage_datasource.dart';
+import 'package:catch_app/data/repositories/inbox_repository_impl.dart';
+import 'package:catch_app/data/repositories/vault_repository_impl.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/domain/repositories/vault_repository.dart';
 
 // ── Infrastructure ────────────────────────────────────────────────────────────
 

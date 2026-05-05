@@ -4,7 +4,7 @@
 // Nothing in this file depends on Flutter or any infrastructure package.
 //
 // Usage:
-//   import 'package:drop_to_knowledge/domain/domain.dart';
+//   import 'package:catch_app/domain/domain.dart';
 
 export 'entities/inbox_item.dart';
 export 'entities/vault_config.dart';

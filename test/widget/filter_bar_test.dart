@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_theme.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/presentation/widgets/inbox/filter_bar.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/core/theme/app_theme.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/presentation/widgets/inbox/filter_bar.dart';
 import '../helpers/test_helpers.dart';
 
 // Helper: pump FilterBar with a fake inbox repo so providers resolve.

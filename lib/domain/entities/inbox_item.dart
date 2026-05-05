@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 part 'inbox_item.freezed.dart';
 

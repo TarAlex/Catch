@@ -2,7 +2,7 @@ import Flutter
 import UIKit
 import XCTest
 
-// DropToKnowledge — iOS unit test host.
+// Catch — iOS unit test host.
 //
 // This file exists to satisfy the RunnerTests Xcode target declared in
 // project.pbxproj. Flutter's own widget and integration tests run via

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:drop_to_knowledge/app.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/data/datasources/local/database_helper.dart';
+import 'package:catch_app/app.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/data/datasources/local/database_helper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,7 +46,7 @@ Future<void> main() async {
         // VaultStorageDatasource can use it synchronously.
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
-      child: const DropToKnowledgeApp(),
+      child: const CatchApp(),
     ),
   );
 }

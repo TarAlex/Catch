@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
   "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  iOS Info.plist for DropToKnowledge.
+  iOS Info.plist for Catch.
 
   Key additions vs a default Flutter plist:
     1. NSPhotoLibraryUsageDescription  — required to read photos/videos shared from Photos.
@@ -20,7 +20,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>DropToKnowledge</string>
+    <string>Catch</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -28,7 +28,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>drop_to_knowledge</string>
+    <string>catch</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -45,13 +45,13 @@
         from the iOS Photos app.
     -->
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>DropToKnowledge needs access to save shared photos and videos to your knowledge base.</string>
+    <string>Catch needs access to save shared photos and videos to your knowledge base.</string>
 
     <!--
         File access: shown when the app accesses files from Files / iCloud.
     -->
     <key>NSDocumentsFolderUsageDescription</key>
-    <string>DropToKnowledge uses this folder as your vault to store knowledge files.</string>
+    <string>Catch uses this folder as your vault to store knowledge files.</string>
 
     <!-- ── Share sheet — document types (UTIs) ──────────────────────────── -->
     <!--

@@ -1,4 +1,4 @@
-# Makefile — DropToKnowledge
+# Makefile — Catch
 #
 # Usage:
 #   make get        Install / refresh packages
@@ -93,4 +93,4 @@ clean-gen:
 # ── First-time setup ──────────────────────────────────────────────────────────
 
 setup: get gen
-	@echo "\n✓ DropToKnowledge is ready. Run 'flutter run' to start."
+	@echo "\n✓ Catch is ready. Run 'flutter run' to start."

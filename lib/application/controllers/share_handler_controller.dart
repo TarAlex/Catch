@@ -3,13 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/core/constants/app_constants.dart';
-import 'package:drop_to_knowledge/core/utils/file_utils.dart';
-import 'package:drop_to_knowledge/core/utils/uuid_generator.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/core/constants/app_constants.dart';
+import 'package:catch_app/core/utils/file_utils.dart';
+import 'package:catch_app/core/utils/uuid_generator.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 

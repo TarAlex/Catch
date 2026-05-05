@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/data/models/inbox_item_model.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/data/models/inbox_item_model.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 void main() {
   final now = DateTime(2024, 6, 15, 10, 30, 0);

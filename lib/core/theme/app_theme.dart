@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
 
 /// Builds the single dark [ThemeData] used throughout the app.
 ///
@@ -85,7 +85,7 @@ abstract final class AppTheme {
       ),
 
       // ── Cards ────────────────────────────────────────────────────────────
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AppColors.backgroundCard,
         elevation: 0,
         margin: EdgeInsets.zero,

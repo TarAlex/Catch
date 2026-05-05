@@ -1,9 +1,9 @@
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
-import 'package:drop_to_knowledge/core/errors/failures.dart';
-import 'package:drop_to_knowledge/data/datasources/storage/vault_storage_datasource.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/entities/vault_config.dart';
-import 'package:drop_to_knowledge/domain/repositories/vault_repository.dart';
+import 'package:catch_app/core/errors/exceptions.dart';
+import 'package:catch_app/core/errors/failures.dart';
+import 'package:catch_app/data/datasources/storage/vault_storage_datasource.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/entities/vault_config.dart';
+import 'package:catch_app/domain/repositories/vault_repository.dart';
 
 /// Concrete [VaultRepository] backed by [VaultStorageDatasource].
 class VaultRepositoryImpl implements VaultRepository {
@@ -31,18 +31,12 @@ class VaultRepositoryImpl implements VaultRepository {
     }
   }
 
-  // ── Permission / picker ───────────────────────────────────────────────────
+  // ── Permission / initialization ──────────────────────────────────────────
 
   @override
-  Future<VaultConfig> requestVaultAccess() async {
+  Future<VaultConfig> ensureDefaultVault() async {
     try {
-      final updated = await _datasource.requestVaultAccess();
-      if (updated == null) {
-        // User cancelled — return existing config unchanged.
-        return _datasource.loadVaultConfig();
-      }
-      await _datasource.saveVaultConfig(updated);
-      return updated;
+      return await _datasource.ensureDefaultVault();
     } on AppException catch (e) {
       throw Failure.fromException(e);
     }

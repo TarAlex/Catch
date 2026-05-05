@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:drop_to_knowledge/application/controllers/share_handler_controller.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
-import 'package:drop_to_knowledge/presentation/widgets/common/app_error_widget.dart';
-import 'package:drop_to_knowledge/presentation/widgets/common/empty_state_widget.dart';
-import 'package:drop_to_knowledge/presentation/widgets/common/vault_sync_banner.dart';
-import 'package:drop_to_knowledge/presentation/widgets/inbox/filter_bar.dart';
-import 'package:drop_to_knowledge/presentation/widgets/inbox/item_card.dart';
+import 'package:catch_app/application/controllers/share_handler_controller.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
+import 'package:catch_app/presentation/widgets/common/app_error_widget.dart';
+import 'package:catch_app/presentation/widgets/common/empty_state_widget.dart';
+import 'package:catch_app/presentation/widgets/common/vault_sync_banner.dart';
+import 'package:catch_app/presentation/widgets/inbox/filter_bar.dart';
+import 'package:catch_app/presentation/widgets/inbox/item_card.dart';
 
 /// The inbox list screen — the app's main entry point.
 ///

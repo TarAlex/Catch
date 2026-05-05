@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
 
 /// Displays a friendly error message with an optional retry action.
 class AppErrorWidget extends StatelessWidget {

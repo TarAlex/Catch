@@ -1,20 +1,17 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shared_storage/shared_storage.dart' as saf;
-import 'package:drop_to_knowledge/core/constants/app_constants.dart';
-import 'package:drop_to_knowledge/core/constants/vault_constants.dart';
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
-import 'package:drop_to_knowledge/core/utils/file_utils.dart';
-import 'package:drop_to_knowledge/core/utils/uuid_generator.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/entities/vault_config.dart';
+import 'package:catch_app/core/constants/app_constants.dart';
+import 'package:catch_app/core/constants/vault_constants.dart';
+import 'package:catch_app/core/errors/exceptions.dart';
+import 'package:catch_app/core/utils/file_utils.dart';
+import 'package:catch_app/core/utils/uuid_generator.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/entities/vault_config.dart';
 
-/// Handles all file-system and SAF (Storage Access Framework) operations.
+/// Handles file-system operations for the local vault.
 ///
-/// Android: uses [shared_storage] for persistent URI permissions so the
-///   chosen vault folder survives app restarts.
-/// iOS: falls back to app Documents directory via [dart:io] (SAF unavailable).
+/// Stores files in the app's persistent application documents directory.
 class VaultStorageDatasource {
   VaultStorageDatasource(this._prefs);
 
@@ -23,222 +20,97 @@ class VaultStorageDatasource {
   // ── Config persistence ───────────────────────────────────────────────────
 
   VaultConfig loadVaultConfig() {
-    final uri = _prefs.getString(AppConstants.vaultUriKey);
     final path = _prefs.getString(AppConstants.vaultPathKey);
     return VaultConfig(
-      vaultUri: uri,
+      vaultUri: path, // For local storage, URI and Path are the same.
       vaultDisplayPath: path,
-      isConfigured: uri != null,
-      // Actual permission check done lazily in [checkPermission].
-      hasPermission: uri != null,
+      isConfigured: path != null,
+      hasPermission: true, // Local app storage always has permission.
     );
   }
 
   Future<void> saveVaultConfig(VaultConfig config) async {
-    if (config.vaultUri != null) {
-      await _prefs.setString(AppConstants.vaultUriKey, config.vaultUri!);
-    } else {
-      await _prefs.remove(AppConstants.vaultUriKey);
-    }
     if (config.vaultDisplayPath != null) {
-      await _prefs.setString(AppConstants.vaultPathKey, config.vaultDisplayPath!);
+      await _prefs.setString(
+          AppConstants.vaultPathKey, config.vaultDisplayPath!);
+      // Also sync URI for backward compatibility if needed.
+      await _prefs.setString(
+          AppConstants.vaultUriKey, config.vaultDisplayPath!);
     } else {
       await _prefs.remove(AppConstants.vaultPathKey);
+      await _prefs.remove(AppConstants.vaultUriKey);
     }
   }
 
-  // ── Permission / folder picker ───────────────────────────────────────────
+  // ── Folder management ───────────────────────────────────────────────────
 
-  /// Opens the system folder-picker.
-  ///
-  /// On Android, requests a persistent SAF URI permission so the app
-  /// retains access across reboots without re-prompting the user.
-  Future<VaultConfig?> requestVaultAccess() async {
-    if (!Platform.isAndroid) {
-      // On iOS we use the Documents directory; no picker needed.
-      return _iosDefaultConfig();
+  /// Ensures the default vault folder exists and returns its config.
+  Future<VaultConfig> ensureDefaultVault() async {
+    final docsDir = await getApplicationDocumentsDirectory();
+    final vaultPath = '${docsDir.path}/CatchVault';
+    final vaultDir = Directory(vaultPath);
+
+    if (!await vaultDir.exists()) {
+      await vaultDir.create(recursive: true);
     }
 
-    try {
-      final uri = await saf.openDocumentTree();
-      if (uri == null) return null; // User cancelled.
+    final config = VaultConfig(
+      vaultUri: vaultPath,
+      vaultDisplayPath: vaultPath,
+      isConfigured: true,
+      hasPermission: true,
+    );
 
-      // Grant persistent read/write permission.
-      await saf.takePersistableUriPermission(
-        uri,
-        mode: saf.UriPermissionMode.readAndWrite,
-      );
-
-      final displayPath = uri.path ?? uri.toString();
-      return VaultConfig(
-        vaultUri: uri.toString(),
-        vaultDisplayPath: displayPath,
-        isConfigured: true,
-        hasPermission: true,
-      );
-    } catch (e) {
-      throw StorageException('Failed to open folder picker.', cause: e);
-    }
+    await saveVaultConfig(config);
+    return config;
   }
 
-  /// Verifies the app still holds a valid SAF permission for the stored URI.
+  /// Verification check for local storage (always true if configured).
   Future<bool> checkPermission() async {
-    if (!Platform.isAndroid) return true;
-
-    final uriString = _prefs.getString(AppConstants.vaultUriKey);
-    if (uriString == null) return false;
-
-    try {
-      final uri = Uri.parse(uriString);
-      final permissions = await saf.persistedUriPermissions();
-      return permissions?.any(
-            (p) => p.uri.toString() == uri.toString() && p.isWritePermission,
-          ) ??
-          false;
-    } catch (_) {
-      return false;
-    }
+    final path = _prefs.getString(AppConstants.vaultPathKey);
+    if (path == null) return false;
+    return Directory(path).exists();
   }
 
   // ── File writing ──────────────────────────────────────────────────────────
 
   /// Writes [item] into the vault as a Markdown file plus any binary asset.
-  ///
-  /// Directory layout:
-  /// ```
-  /// Vault/
-  ///   links/     YYYY-MM-DD_HH-mm-ss_<uuid>.md
-  ///   images/    YYYY-MM-DD_HH-mm-ss_<uuid>.jpg
-  ///              YYYY-MM-DD_HH-mm-ss_<uuid>.md   ← sidecar metadata
-  ///   ...
-  /// ```
   Future<String> writeItemToVault(InboxItem item) async {
-    final config = loadVaultConfig();
-    if (!config.isConfigured) throw const VaultNotConfiguredException();
+    var config = loadVaultConfig();
+    if (!config.isConfigured) {
+      config = await ensureDefaultVault();
+    }
 
     final uuid = UuidGenerator.v4();
     final mdFilename = FileUtils.vaultFileName(item.createdAt, uuid);
     final markdown = _buildMarkdown(item);
 
-    if (Platform.isAndroid) {
-      return _writeAndroid(config, item, uuid, mdFilename, markdown);
-    } else {
-      return _writeIos(item, uuid, mdFilename, markdown);
+    final baseDir = Directory(config.vaultDisplayPath!);
+    final subDirName = item.type.vaultDirectory;
+    final targetDir = Directory('${baseDir.path}/$subDirName');
+
+    if (!await targetDir.exists()) {
+      await targetDir.create(recursive: true);
     }
-  }
 
-  // ── Android (SAF) ─────────────────────────────────────────────────────────
-
-  Future<String> _writeAndroid(
-    VaultConfig config,
-    InboxItem item,
-    String uuid,
-    String mdFilename,
-    String markdown,
-  ) async {
-    final rootUri = Uri.parse(config.vaultUri!);
-    final subDir = item.type.vaultDirectory;
-
-    try {
-      // Resolve or create the subdirectory document tree.
-      final dirUri = await _resolveOrCreateDir(rootUri, subDir);
-
-      // Write the Markdown sidecar / note file.
-      await saf.createFileAsString(
-        dirUri,
-        mimeType: 'text/markdown',
-        displayName: mdFilename,
-        content: markdown,
-      );
-
-      // Optionally copy the binary asset.
-      if (item.hasFile && item.localFilePath != null) {
-        final srcFile = File(item.localFilePath!);
-        if (await srcFile.exists()) {
-          final assetName = FileUtils.vaultAssetFileName(
-            item.createdAt,
-            uuid,
-            item.originalFileName ?? mdFilename,
-          );
-          final bytes = await srcFile.readAsBytes();
-          await saf.createFileAsBytes(
-            dirUri,
-            mimeType: item.mimeType ?? 'application/octet-stream',
-            displayName: assetName,
-            bytes: bytes,
-          );
-        }
-      }
-
-      return '$subDir/$mdFilename';
-    } catch (e) {
-      if (e is VaultNotConfiguredException || e is VaultPermissionException) {
-        rethrow;
-      }
-      throw FileWriteException('$subDir/$mdFilename', cause: e);
-    }
-  }
-
-  /// Returns (or creates) the SAF URI for `root/<subDir>`.
-  Future<Uri> _resolveOrCreateDir(Uri rootUri, String subDir) async {
-    // List children of the root to find an existing sub-folder.
-    final children = await saf.listFiles(rootUri).toList();
-    for (final child in children) {
-      if (child.name == subDir && (child.isDirectory ?? false)) {
-        return child.uri;
-      }
-    }
-    // Sub-folder not found — create it.
-    final created = await saf.createDirectory(rootUri, subDir);
-    if (created == null) {
-      throw StorageException('Could not create vault subdirectory: $subDir');
-    }
-    return created.uri;
-  }
-
-  // ── iOS (Documents directory fallback) ───────────────────────────────────
-
-  Future<String> _writeIos(
-    InboxItem item,
-    String uuid,
-    String mdFilename,
-    String markdown,
-  ) async {
-    final docsDir = Directory(
-      '${(await _prefs.getString(AppConstants.vaultPathKey)) ?? '.'}'
-      '/${item.type.vaultDirectory}',
-    );
-    await docsDir.create(recursive: true);
-
-    final mdFile = File('${docsDir.path}/$mdFilename');
+    // Write Markdown file
+    final mdFile = File('${targetDir.path}/$mdFilename');
     await mdFile.writeAsString(markdown, flush: true);
 
+    // Copy binary asset if present
     if (item.hasFile && item.localFilePath != null) {
-      final src = File(item.localFilePath!);
-      if (await src.exists()) {
+      final srcFile = File(item.localFilePath!);
+      if (await srcFile.exists()) {
         final assetName = FileUtils.vaultAssetFileName(
           item.createdAt,
           uuid,
           item.originalFileName ?? mdFilename,
         );
-        await src.copy('${docsDir.path}/$assetName');
+        await srcFile.copy('${targetDir.path}/$assetName');
       }
     }
 
-    return '${item.type.vaultDirectory}/$mdFilename';
-  }
-
-  // ── iOS default config ────────────────────────────────────────────────────
-
-  VaultConfig _iosDefaultConfig() {
-    // On iOS the vault lives in the app's Documents directory.
-    const path = 'Documents/DropToKnowledge';
-    return const VaultConfig(
-      vaultUri: path,
-      vaultDisplayPath: 'On My iPhone / DropToKnowledge',
-      isConfigured: true,
-      hasPermission: true,
-    );
+    return '$subDirName/$mdFilename';
   }
 
   // ── Markdown builder ──────────────────────────────────────────────────────

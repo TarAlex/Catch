@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:sqflite/sqflite.dart';
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
-import 'package:drop_to_knowledge/data/datasources/local/database_helper.dart';
-import 'package:drop_to_knowledge/data/models/inbox_item_model.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:sqflite/sqflite.dart' hide DatabaseException;
+import 'package:catch_app/core/errors/exceptions.dart';
+import 'package:catch_app/data/datasources/local/database_helper.dart';
+import 'package:catch_app/data/models/inbox_item_model.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 /// All raw SQLite operations for the `inbox_items` table.
 ///

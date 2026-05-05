@@ -4,7 +4,7 @@
 // error type from the core layer without reaching into sub-directories.
 //
 // Usage:
-//   import 'package:drop_to_knowledge/core/core.dart';
+//   import 'package:catch_app/core/core.dart';
 
 export 'constants/app_constants.dart';
 export 'constants/vault_constants.dart';

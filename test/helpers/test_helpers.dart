@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_theme.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/core/theme/app_theme.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
+
+import 'package:riverpod/src/framework.dart' show Override;
 
 // ── Fixed timestamps (deterministic tests) ────────────────────────────────────
 

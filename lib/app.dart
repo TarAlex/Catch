@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/controllers/share_handler_controller.dart';
-import 'package:drop_to_knowledge/core/theme/app_theme.dart';
-import 'package:drop_to_knowledge/presentation/router/app_router.dart';
+import 'package:catch_app/application/controllers/share_handler_controller.dart';
+import 'package:catch_app/core/theme/app_theme.dart';
+import 'package:catch_app/presentation/router/app_router.dart';
 
-class DropToKnowledgeApp extends ConsumerStatefulWidget {
-  const DropToKnowledgeApp({super.key});
+class CatchApp extends ConsumerStatefulWidget {
+  const CatchApp({super.key});
 
   @override
-  ConsumerState<DropToKnowledgeApp> createState() =>
-      _DropToKnowledgeAppState();
+  ConsumerState<CatchApp> createState() =>
+      _CatchAppState();
 }
 
-class _DropToKnowledgeAppState extends ConsumerState<DropToKnowledgeApp> {
+class _CatchAppState extends ConsumerState<CatchApp> {
   @override
   void initState() {
     super.initState();
@@ -27,7 +27,7 @@ class _DropToKnowledgeAppState extends ConsumerState<DropToKnowledgeApp> {
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
-      title: 'DropToKnowledge',
+      title: 'Catch',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       routerConfig: router,

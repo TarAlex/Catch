@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
 
 // ── Fake repository ───────────────────────────────────────────────────────────
 
@@ -120,7 +120,7 @@ void main() {
           .deleteItem('flutter');
 
       final updated =
-          container.read(inboxControllerProvider).valueOrNull ?? [];
+          container.read(inboxControllerProvider).value ?? [];
       expect(updated.any((i) => i.id == 'flutter'), isFalse);
     });
 
@@ -133,7 +133,7 @@ void main() {
       await container.read(inboxControllerProvider.notifier).clearAll();
 
       final updated =
-          container.read(inboxControllerProvider).valueOrNull ?? [];
+          container.read(inboxControllerProvider).value ?? [];
       expect(updated, isEmpty);
     });
 
@@ -150,7 +150,7 @@ void main() {
           .read(inboxControllerProvider.notifier)
           .updateItem(updated);
 
-      final state = container.read(inboxControllerProvider).valueOrNull ?? [];
+      final state = container.read(inboxControllerProvider).value ?? [];
       final found = state.firstWhere((i) => i.id == original.id);
       expect(found.comment, 'Great resource');
     });
@@ -165,7 +165,7 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 4);
     });
 
@@ -175,9 +175,9 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(typeFilterProvider.notifier).state = ItemType.url;
+      container.read(typeFilterProvider.notifier).setFilter(ItemType.url);
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.every((i) => i.type == ItemType.url), isTrue);
       expect(result?.length, 2);
     });
@@ -188,9 +188,9 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(typeFilterProvider.notifier).state = ItemType.image;
+      container.read(typeFilterProvider.notifier).setFilter(ItemType.image);
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 1);
       expect(result?.first.id, 'img1');
     });
@@ -205,9 +205,9 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(searchQueryProvider.notifier).state = 'flutter';
+      container.read(searchQueryProvider.notifier).setQuery('flutter');
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 1);
       expect(result?.first.title, 'Flutter docs');
     });
@@ -218,9 +218,9 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(searchQueryProvider.notifier).state = 'DART';
+      container.read(searchQueryProvider.notifier).setQuery('DART');
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 1);
     });
 
@@ -230,9 +230,9 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(searchQueryProvider.notifier).state = '';
+      container.read(searchQueryProvider.notifier).setQuery('');
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 4);
     });
 
@@ -242,10 +242,10 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(inboxControllerProvider.future);
-      container.read(typeFilterProvider.notifier).state = ItemType.url;
-      container.read(searchQueryProvider.notifier).state = 'dart';
+      container.read(typeFilterProvider.notifier).setFilter(ItemType.url);
+      container.read(searchQueryProvider.notifier).setQuery('dart');
 
-      final result = container.read(filteredInboxProvider).valueOrNull;
+      final result = container.read(filteredInboxProvider).value;
       expect(result?.length, 1);
       expect(result?.first.id, 'dart');
     });

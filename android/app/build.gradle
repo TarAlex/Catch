@@ -14,10 +14,10 @@ if (localPropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.droptoknowledge.app"
+    namespace = "com.catch.app"
 
     // Read SDK versions from local.properties (set by `flutter build`).
-    compileSdk = localProperties.getProperty("flutter.compileSdkVersion")?.toInteger() ?: 35
+    compileSdk = localProperties.getProperty("flutter.compileSdkVersion")?.toInteger() ?: 36
 
     ndkVersion = flutter.ndkVersion
 
@@ -35,15 +35,15 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.droptoknowledge.app"
+        applicationId = "com.catch.app"
 
         // ─────────────────────────────────────────────────────────────────
         // minSdk 24 required by:
-        //   • shared_storage (SAF persistent URI permissions)
+        //   • Local folder access
         //   • flutter_local_notifications channel support
         // ─────────────────────────────────────────────────────────────────
         minSdk = 24
-        targetSdk = localProperties.getProperty("flutter.targetSdkVersion")?.toInteger() ?: 35
+        targetSdk = localProperties.getProperty("flutter.targetSdkVersion")?.toInteger() ?: 36
 
         versionCode = localProperties.getProperty("flutter.versionCode")?.toInteger() ?: 1
         versionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"

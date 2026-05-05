@@ -11,7 +11,7 @@
 <full-backup-content>
     <exclude
         domain="database"
-        path="drop_to_knowledge.db" />
+        path="catch.db" />
     <exclude
         domain="sharedpref"
         path="FlutterSharedPreferences.xml" />

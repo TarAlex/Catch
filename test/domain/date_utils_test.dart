@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/core/utils/date_utils.dart';
+import 'package:catch_app/core/utils/date_utils.dart';
 
 void main() {
   final now = DateTime(2024, 6, 15, 14, 30, 0); // Saturday

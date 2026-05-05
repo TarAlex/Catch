@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:drop_to_knowledge/data/datasources/local/cache_manager.dart';
+import 'package:catch_app/data/datasources/local/cache_manager.dart';
 
 // ── Fake PathProvider ─────────────────────────────────────────────────────────
 // Redirect getTemporaryDirectory() to a real temp dir so tests don't

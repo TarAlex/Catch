@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 /// A small pill badge displaying the human-readable [ItemType] label.
 ///

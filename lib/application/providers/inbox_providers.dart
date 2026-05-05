@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
 
 // ── Controller ────────────────────────────────────────────────────────────────
 
@@ -70,11 +70,31 @@ final inboxStreamProvider = StreamProvider<List<InboxItem>>((ref) {
 
 // ── Filter / search providers ─────────────────────────────────────────────────
 
+/// Notifier for the currently selected type filter.
+class TypeFilterNotifier extends Notifier<ItemType?> {
+  @override
+  ItemType? build() => null;
+
+  void setFilter(ItemType? type) => state = type;
+}
+
 /// Currently selected type filter (`null` = show all).
-final typeFilterProvider = StateProvider<ItemType?>((ref) => null);
+final typeFilterProvider = NotifierProvider<TypeFilterNotifier, ItemType?>(
+  TypeFilterNotifier.new,
+);
+
+/// Notifier for the current search query string.
+class SearchQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+
+  void setQuery(String query) => state = query;
+}
 
 /// Current search query string.
-final searchQueryProvider = StateProvider<String>((ref) => '');
+final searchQueryProvider = NotifierProvider<SearchQueryNotifier, String>(
+  SearchQueryNotifier.new,
+);
 
 /// Derived view of the inbox after applying type filter and search query.
 ///

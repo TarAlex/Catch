@@ -1,7 +1,7 @@
-import 'package:drop_to_knowledge/core/utils/date_utils.dart';
-import 'package:drop_to_knowledge/core/utils/file_utils.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/core/utils/date_utils.dart';
+import 'package:catch_app/core/utils/file_utils.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 /// Derived helpers on [InboxItem] that don't belong on the entity itself
 /// (they depend on utilities, not domain logic).

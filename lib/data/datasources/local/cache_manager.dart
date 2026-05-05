@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
+import 'package:catch_app/core/errors/exceptions.dart';
 
 /// Manages the app-internal file cache for shared media.
 ///

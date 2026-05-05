@@ -1,7 +1,7 @@
 // Presentation widgets barrel export.
 //
 // Usage:
-//   import 'package:drop_to_knowledge/presentation/widgets/widgets.dart';
+//   import 'package:catch_app/presentation/widgets/widgets.dart';
 
 // Common
 export 'common/app_error_widget.dart';

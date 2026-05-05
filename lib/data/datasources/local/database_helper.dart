@@ -1,6 +1,6 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
-import 'package:drop_to_knowledge/core/constants/app_constants.dart';
+import 'package:catch_app/core/constants/app_constants.dart';
 
 /// Singleton that owns the SQLite [Database] instance.
 ///

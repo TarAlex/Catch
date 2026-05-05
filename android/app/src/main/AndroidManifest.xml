@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  DropToKnowledge — AndroidManifest.xml
+  Catch — AndroidManifest.xml
   ─────────────────────────────────────────────────────────────────────────────
   Key concerns handled here:
     1. Share-target intent filters (SEND + SEND_MULTIPLE) for every MIME type.
@@ -43,7 +43,7 @@
     <!-- ── Application ────────────────────────────────────────────────── -->
 
     <application
-        android:label="DropToKnowledge"
+        android:label="Catch"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="false"

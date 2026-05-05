@@ -1,6 +1,6 @@
 //
 //  Runner-Bridging-Header.h
-//  DropToKnowledge
+//  Catch
 //
 //  This file exposes Objective-C symbols to Swift.
 //  Flutter's plugin infrastructure is primarily Obj-C; this header ensures

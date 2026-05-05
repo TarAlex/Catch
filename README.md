@@ -1,4 +1,4 @@
-# DropToKnowledge — Flutter
+# Catch — Flutter
 
 An **offline-first universal knowledge inbox** for Android (primary) and iOS (secondary).
 
@@ -24,7 +24,7 @@ lib/
 ├── data/               Infrastructure — SQLite, SAF, SharedPrefs
 │   ├── datasources/
 │   │   ├── local/      DatabaseHelper (singleton), InboxLocalDatasource
-│   │   └── storage/    VaultStorageDatasource (SAF / dart:io)
+│   │   └── storage/    VaultStorageDatasource (Local Storage / dart:io)
 │   ├── models/         InboxItemModel (SQLite ↔ Entity)
 │   └── repositories/   InboxRepositoryImpl, VaultRepositoryImpl
 │
@@ -57,8 +57,8 @@ lib/
 ### 1 — Clone and install dependencies
 
 ```bash
-git clone https://github.com/your-org/drop_to_knowledge.git
-cd drop_to_knowledge
+git clone https://github.com/your-org/catch.git
+cd catch
 flutter pub get
 ```
 
@@ -79,10 +79,8 @@ Re-run after any change to an `@freezed` class.
 flutter run -d <your-android-device-id>
 ```
 
-The first launch will request permission to choose a vault folder via the
-Android folder picker (Storage Access Framework). The permission is
-persisted indefinitely — the app will not ask again unless the user
-clears app data.
+The app uses a local "CatchVault" folder inside the app's persistent internal storage.
+Items are synced here as Markdown files automatically.
 
 ### 4 — Run on iOS
 
@@ -91,9 +89,8 @@ open ios/Runner.xcworkspace   # open in Xcode first to configure signing
 flutter run -d <your-ios-device-id>
 ```
 
-> On iOS, the vault is stored in the app's Documents directory
-> (visible in the Files app under "On My iPhone / DropToKnowledge").
-> The folder picker is not shown on iOS.
+On iOS, the vault is similarly stored in the app's Documents directory
+(visible in the Files app under "On My iPhone / Catch / CatchVault").
 
 ---
 
@@ -131,7 +128,6 @@ flutter test test/domain/inbox_item_test.dart
 | `flutter_riverpod` | State management |
 | `go_router` | Declarative navigation + shell route |
 | `sqflite` | Local SQLite database (WAL mode) |
-| `shared_storage` | Android SAF — persistent folder permission |
 | `receive_sharing_intent` | System share sheet integration |
 | `flutter_local_notifications` | "Item saved" feedback notification |
 | `freezed` | Immutable domain entities with value equality |

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:drop_to_knowledge/presentation/pages/inbox/inbox_page.dart';
-import 'package:drop_to_knowledge/presentation/pages/detail/item_detail_page.dart';
-import 'package:drop_to_knowledge/presentation/pages/settings/settings_page.dart';
+import 'package:catch_app/presentation/pages/inbox/inbox_page.dart';
+import 'package:catch_app/presentation/pages/detail/item_detail_page.dart';
+import 'package:catch_app/presentation/pages/settings/settings_page.dart';
 
 // ---------------------------------------------------------------------------
 // Route names (use these constants instead of raw strings in the UI layer)

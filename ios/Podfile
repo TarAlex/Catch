@@ -1,4 +1,4 @@
-# Podfile — DropToKnowledge iOS
+# Podfile — Catch iOS
 #
 # Minimum iOS version matches AppFrameworkInfo.plist and the lowest version
 # supported by all Flutter plugins used in this project.

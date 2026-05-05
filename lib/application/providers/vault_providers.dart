@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/providers/core_providers.dart';
-import 'package:drop_to_knowledge/domain/entities/vault_config.dart';
-import 'package:drop_to_knowledge/domain/repositories/vault_repository.dart';
+import 'package:catch_app/application/providers/core_providers.dart';
+import 'package:catch_app/domain/entities/vault_config.dart';
+import 'package:catch_app/domain/repositories/vault_repository.dart';
 
 // ── Controller ────────────────────────────────────────────────────────────────
 
@@ -17,17 +17,17 @@ class VaultConfigNotifier extends AsyncNotifier<VaultConfig> {
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  /// Opens the system folder-picker and updates state with the result.
-  Future<void> requestAccess() async {
+  /// Ensures the default local vault exists and updates state.
+  Future<void> ensureDefaultVault() async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(_repo.requestVaultAccess);
+    state = await AsyncValue.guard(_repo.ensureDefaultVault);
   }
 
-  /// Re-checks whether the app still holds a valid permission.
+  /// Re-checks whether the vault folder exists.
   Future<void> verifyPermission() async {
-    final current = state.valueOrNull ?? VaultConfig.empty;
-    final hasPermission = await _repo.checkPermission();
-    state = AsyncData(current.copyWith(hasPermission: hasPermission));
+    final current = state.value ?? VaultConfig.empty;
+    final exists = await _repo.checkPermission();
+    state = AsyncData(current.copyWith(hasPermission: exists));
   }
 
   /// Writes [item] to the vault and returns the vault-relative path.
@@ -55,11 +55,11 @@ final vaultConfigProvider =
 
 /// `true` when the vault is configured and the app has a live permission.
 final isVaultReadyProvider = Provider<bool>((ref) {
-  return ref.watch(vaultConfigProvider).valueOrNull?.isReady ?? false;
+  return ref.watch(vaultConfigProvider).value?.isReady ?? false;
 });
 
 /// Human-readable vault path for display in the Settings screen.
 final vaultDisplayPathProvider = Provider<String>((ref) {
-  final config = ref.watch(vaultConfigProvider).valueOrNull;
+  final config = ref.watch(vaultConfigProvider).value;
   return config?.vaultDisplayPath ?? 'No folder selected';
 });

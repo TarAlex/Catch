@@ -1,5 +1,5 @@
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/entities/vault_config.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/entities/vault_config.dart';
 
 /// Contract for vault-folder operations (SAF / file system).
 ///
@@ -16,13 +16,10 @@ abstract interface class VaultRepository {
 
   // ── Permission ───────────────────────────────────────────────────────────
 
-  /// Opens the system folder-picker and requests a persisted URI permission.
-  ///
-  /// Returns the updated [VaultConfig] if the user confirmed, or the
-  /// existing config when they cancelled.
-  Future<VaultConfig> requestVaultAccess();
+  /// Ensures the default local vault exists and returns its config.
+  Future<VaultConfig> ensureDefaultVault();
 
-  /// Verifies that the app still holds a valid permission for the stored URI.
+  /// Verifies that the vault folder is accessible.
   Future<bool> checkPermission();
 
   // ── File writing ──────────────────────────────────────────────────────────

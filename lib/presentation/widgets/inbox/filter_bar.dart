@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drop_to_knowledge/application/providers/inbox_providers.dart';
-import 'package:drop_to_knowledge/core/theme/app_colors.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
+import 'package:catch_app/application/providers/inbox_providers.dart';
+import 'package:catch_app/core/theme/app_colors.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
 
 /// Sticky filter bar shown below the AppBar on the inbox screen.
 ///
@@ -45,8 +45,10 @@ class _FilterBarState extends ConsumerState<FilterBar> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: TextField(
             controller: _searchCtrl,
-            onChanged: (q) =>
-                ref.read(searchQueryProvider.notifier).state = q,
+            onChanged: (q) {
+              ref.read(searchQueryProvider.notifier).setQuery(q);
+              setState(() {});
+            },
             style: const TextStyle(
                 color: AppColors.textPrimary, fontSize: 15),
             decoration: InputDecoration(
@@ -55,12 +57,14 @@ class _FilterBarState extends ConsumerState<FilterBar> {
                   color: AppColors.textTertiary, size: 20),
               suffixIcon: _searchCtrl.text.isNotEmpty
                   ? IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _searchCtrl.clear();
+                          ref.read(searchQueryProvider.notifier).setQuery('');
+                        });
+                      },
                       icon: const Icon(Icons.clear_rounded,
                           color: AppColors.textTertiary, size: 18),
-                      onPressed: () {
-                        _searchCtrl.clear();
-                        ref.read(searchQueryProvider.notifier).state = '';
-                      },
                     )
                   : null,
             ),
@@ -79,7 +83,7 @@ class _FilterBarState extends ConsumerState<FilterBar> {
                 label: 'All',
                 selected: selectedType == null,
                 onTap: () =>
-                    ref.read(typeFilterProvider.notifier).state = null,
+                    ref.read(typeFilterProvider.notifier).setFilter(null),
               ),
               // One chip per ItemType
               for (final type in ItemType.values)
@@ -87,7 +91,7 @@ class _FilterBarState extends ConsumerState<FilterBar> {
                   label: type.label,
                   selected: selectedType == type,
                   onTap: () =>
-                      ref.read(typeFilterProvider.notifier).state = type,
+                      ref.read(typeFilterProvider.notifier).setFilter(type),
                 ),
             ],
           ),

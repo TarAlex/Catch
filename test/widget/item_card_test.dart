@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/presentation/widgets/inbox/item_card.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/presentation/widgets/inbox/item_card.dart';
 import '../helpers/test_helpers.dart';
 
 void main() {

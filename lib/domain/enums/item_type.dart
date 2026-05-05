@@ -1,5 +1,5 @@
-import 'package:drop_to_knowledge/core/constants/vault_constants.dart';
-import 'package:drop_to_knowledge/core/utils/file_utils.dart';
+import 'package:catch_app/core/constants/vault_constants.dart';
+import 'package:catch_app/core/utils/file_utils.dart';
 
 /// The content category of a shared item.
 ///

@@ -17,9 +17,6 @@
 # ── WorkManager (uncomment when used) ────────────────────────────────────────
 # -keep class androidx.work.** { *; }
 
-# ── shared_storage / SAF ─────────────────────────────────────────────────────
--keep class com.anggrayudi.storage.** { *; }
-
 # ── receive_sharing_intent ────────────────────────────────────────────────────
 -keep class com.kasem.** { *; }
 

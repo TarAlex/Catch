@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'package:drop_to_knowledge/core/errors/exceptions.dart';
-import 'package:drop_to_knowledge/core/errors/failures.dart';
-import 'package:drop_to_knowledge/data/datasources/local/inbox_local_datasource.dart';
-import 'package:drop_to_knowledge/data/models/inbox_item_model.dart';
-import 'package:drop_to_knowledge/domain/entities/inbox_item.dart';
-import 'package:drop_to_knowledge/domain/enums/item_type.dart';
-import 'package:drop_to_knowledge/domain/repositories/inbox_repository.dart';
+import 'package:catch_app/core/errors/exceptions.dart';
+import 'package:catch_app/core/errors/failures.dart';
+import 'package:catch_app/data/datasources/local/inbox_local_datasource.dart';
+import 'package:catch_app/data/models/inbox_item_model.dart';
+import 'package:catch_app/domain/entities/inbox_item.dart';
+import 'package:catch_app/domain/enums/item_type.dart';
+import 'package:catch_app/domain/repositories/inbox_repository.dart';
 
 /// Concrete [InboxRepository] backed by SQLite via [InboxLocalDatasource].
 ///
